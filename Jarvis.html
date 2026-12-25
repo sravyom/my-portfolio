@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. | Sidharth Yadav</title>
+    <link rel="stylesheet" href="jarvis.css">
+    <script src="jarvis.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <a href="index.html" class="back-btn">← Portfolio</a>
+
+            <div class="brand">
+                <span class="brand-dot"></span>
+                J.A.R.V.I.S.
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </header>
+
+
+        <!-- MAIN AREA -->
+        <main class="main-content">
+
+            <!-- LEFT PANEL -->
+            <section class="assistant-panel">
+
+                <div class="assistant-heading">
+                    <p class="small-heading">PERSONAL AI ASSISTANT</p>
+                    <h1>J.A.R.V.I.S.</h1>
+                    <p class="subtitle">
+                        Just A Rather Very Intelligent System
+                    </p>
+                </div>
+
+
+                <!-- ANIMATED CORE -->
+                <div class="core-container" id="core">
+
+                    <div class="ring ring-one"></div>
+                    <div class="ring ring-two"></div>
+                    <div class="ring ring-three"></div>
+
+                    <div class="core">
+                        <div class="core-inner">
+                            <span>J</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="assistant-state" id="assistant-state">
+                    READY TO ASSIST YOU
+                </div>
+
+                <p class="creator">
+                    Created by <strong>Sidharth Yadav</strong>
+                </p>
+
+            </section>
+
+
+            <!-- RIGHT CHAT PANEL -->
+            <section class="chat-panel">
+
+                <div class="chat-header">
+                    <div>
+                        <h2>Conversation</h2>
+                        <p>Your personal assistant</p>
+                    </div>
+
+                    <button id="clear-chat" class="clear-btn"
+                        type="button" title="Clear conversation">
+                        Clear
+                    </button>
+                </div>
+
+
+                <!-- CHAT MESSAGES -->
+                <div class="chat-messages" id="chat-messages">
+
+                    <div class="message assistant-message">
+                        <div class="avatar">J</div>
+
+                        <div class="message-content">
+                            <span class="sender">J.A.R.V.I.S.</span>
+
+                            <div class="bubble">
+                                Hello! I am JARVIS, your personal assistant.
+
+                                <br><br>
+
+                                I was created by Sidharth Yadav.
+                                You can ask me about Sidharth, programming,
+                                technology and more.
+
+                                <br><br>
+
+                                How may I help you today?
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK QUESTIONS -->
+                <div class="quick-questions">
+                    <button type="button" data-question="Who is Sidharth Yadav?">
+                        About Sidharth
+                    </button>
+
+                    <button type="button" data-question="What are your skills?">
+                        Skills
+                    </button>
+
+                    <button type="button" data-question="What is JARVIS?">
+                        About JARVIS
+                    </button>
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+                <div id="image-preview" class="image-preview"></div>
+
+
+                <!-- INPUT AREA -->
+                <form class="chat-input-area" id="chat-form">
+
+                    <input
+                        type="file"
+                        id="image-input"
+                        accept="image/*"
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        class="tool-btn"
+                        id="upload-btn"
+                        title="Upload image">
+                        +
+                    </button>
+
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Ask JARVIS anything..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        class="tool-btn mic-btn"
+                        id="mic-btn"
+                        title="Speak">
+                        🎙
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="send-btn"
+                        title="Send message">
+                        ➤
+                    </button>
+
+                </form>
+
+                <p class="input-note">
+                    Frontend Version 1.0 · AI model integration coming later
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <footer class="footer">
+            J.A.R.V.I.S. SYSTEM © 2026 | CREATED BY SIDHARTH YADAV
+        </footer>
+
+    </div>
+
+</body>
+</html>

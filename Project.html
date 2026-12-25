@@ -1,324 +1,143 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern Calculator</title>
-<link rel="stylesheet"href="project.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin:0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <meta name="description" content="DEV Calculator - A modern responsive calculator project.">
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f5f3ee;
-    min-height: 200vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+    <title>Calculator | DEV Portfolio</title>
 
-.calculator {
-    width: 360px;
-    padding: 25px;
-    background: #172033;
-    border-radius: 25px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-}
+    <link rel="stylesheet" href="project.css">
 
-.heading {
-    color: white;
-    text-align: center;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-}
-
-.heading span {
-    color: #ff7043;
-}
-
-.display {
-    width: 100%;
-    min-height: 100px;
-    background: #0d1422;
-    border-radius: 15px;
-    margin-bottom: 20px;
-    padding: 20px;
-    color: white;
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
-}
-
-#previous {
-    color: #9ca3af;
-    font-size: 16px;
-    min-height: 22px;
-    overflow-wrap: anywhere;
-}
-
-#current {
-    font-size: 35px;
-    margin-top: 8px;
-    overflow-wrap: anywhere;
-}
-
-.buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-}
-
-button {
-    height: 60px;
-    border: none;
-    border-radius: 14px;
-    background: #29354a;
-    color: white;
-    font-size: 21px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.25s;
-}
-
-button:hover {
-    background: #3c4b64;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-
-.operator {
-    color: #ff7043;
-}
-
-.clear {
-    background: #a83232;
-    color: white;
-}
-
-.equal {
-    background: #ff7043;
-    color: white;
-    grid-row: span 2;
-    height: 132px;
-}
-
-.zero {
-    grid-column: span 2;
-}
-
-footer {
-    color: #9ca3af;
-    text-align: center;
-    margin-top: 20px;
-    font-size: 12px;
-}
-.back {
-    text-decoration: none;
-    color: black;
-    font-size: 2rem;
-    border:2px solid black;
-    background-color: #e3b0b0;
-    transition: transform 0.3s ease;
-    margin:10px;
-    padding:10px;
-    border-radius: 10px;
-}
-.back:hover {
-    background-color: #b82828;
-    color: white;
-    transform: translateY(-6px);
-    
-
-}
-
-</style>
+    <script src="project.js" defer></script>
 </head>
 
 <body>
-    <a href="index.html"class="back">Back</a>
-    
-<div class="calculator">
 
-    <h2 class="heading">DEV<span>.</span> CALCULATOR</h2>
+    <!-- HEADER / NAVIGATION -->
 
-    <div class="display">
-        <div id="previous"></div>
-        <div id="current">0</div>
-    </div>
+    <header class="nav-bar">
 
-    <div class="buttons">
+        <a href="index.html" class="logo">DEV<span>.</span></a>
 
-        <button class="clear" onclick="clearDisplay()">AC</button>
-        <button class="operator" onclick="deleteNumber()">DEL</button>
-        <button class="operator" onclick="chooseOperator('%')">%</button>
-        <button class="operator" onclick="chooseOperator('/')">÷</button>
+        <nav class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="About.html">About</a>
+            <a href="Project.html" class="active">Project</a>
+            <a href="Skill.html">Skill</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
 
-        <button onclick="addNumber('7')">7</button>
-        <button onclick="addNumber('8')">8</button>
-        <button onclick="addNumber('9')">9</button>
-        <button class="operator" onclick="chooseOperator('*')">×</button>
+        <a href="Jarvis.html" class="nav-button">Let's Talk</a>
 
-        <button onclick="addNumber('4')">4</button>
-        <button onclick="addNumber('5')">5</button>
-        <button onclick="addNumber('6')">6</button>
-        <button class="operator" onclick="chooseOperator('-')">−</button>
+    </header>
 
-        <button onclick="addNumber('1')">1</button>
-        <button onclick="addNumber('2')">2</button>
-        <button onclick="addNumber('3')">3</button>
-        <button class="operator" onclick="chooseOperator('+')">+</button>
 
-        <button class="zero" onclick="addNumber('0')">0</button>
-        <button onclick="addNumber('.')">.</button>
-        <button class="equal" onclick="calculate()">=</button>
+    <!-- MAIN CALCULATOR SECTION -->
 
-    </div>
+    <main class="main-section">
 
-    <footer>Built with HTML • CSS • JavaScript</footer>
+        <section class="calculator-container">
 
-</div>
+            <div class="project-heading">
+                <p class="eyebrow">MY PROJECT / 01</p>
+                <h1>DEV<span>.</span> Calculator</h1>
+                <p class="subtitle">
+                    Simple calculations. Clean experience.
+                </p>
+            </div>
 
-<script>
 
-let currentValue = "0";
-let previousValue = "";
-let operator = "";
-let shouldReset = false;
+            <!-- CALCULATOR -->
 
-const currentDisplay = document.getElementById("current");
-const previousDisplay = document.getElementById("previous");
+            <div class="calculator">
 
-function updateDisplay() {
-    currentDisplay.textContent = currentValue;
-    previousDisplay.textContent =
-        previousValue + " " + operator;
-}
+                <!-- Display -->
 
-function addNumber(number) {
+                <div class="display" aria-live="polite">
 
-    if (currentValue === "Error") {
-        currentValue = "0";
-    }
+                    <div id="previous"></div>
 
-    if (shouldReset) {
-        currentValue = "0";
-        shouldReset = false;
-    }
+                    <div id="current">0</div>
 
-    if (number === "." && currentValue.includes(".")) {
-        return;
-    }
+                </div>
 
-    if (number === "." && currentValue === "0") {
-        currentValue = "0.";
-    }
-    else if (currentValue === "0" && number !== ".") {
-        currentValue = number;
-    }
-    else {
-        currentValue += number;
-    }
 
-    updateDisplay();
-}
+                <!-- Calculator Buttons -->
 
-function chooseOperator(op) {
+                <div class="buttons">
 
-    if (currentValue === "Error") return;
+                    <button type="button" class="clear"
+                        onclick="clearDisplay()">AC</button>
 
-    if (operator && !shouldReset) {
-        calculate();
-    }
+                    <button type="button" class="operator"
+                        onclick="deleteNumber()">DEL</button>
 
-    previousValue = currentValue;
-    operator = op;
-    shouldReset = true;
+                    <button type="button" class="operator"
+                        onclick="chooseOperator('%')">%</button>
 
-    updateDisplay();
-}
+                    <button type="button" class="operator"
+                        onclick="chooseOperator('/')">÷</button>
 
-function calculate() {
 
-    if (!operator || shouldReset) return;
+                    <button type="button" onclick="addNumber('7')">7</button>
 
-    let a = Number(previousValue);
-    let b = Number(currentValue);
-    let result;
+                    <button type="button" onclick="addNumber('8')">8</button>
 
-    switch (operator) {
+                    <button type="button" onclick="addNumber('9')">9</button>
 
-        case "+":
-            result = a + b;
-            break;
+                    <button type="button" class="operator"
+                        onclick="chooseOperator('*')">×</button>
 
-        case "-":
-            result = a - b;
-            break;
 
-        case "*":
-            result = a * b;
-            break;
+                    <button type="button" onclick="addNumber('4')">4</button>
 
-        case "/":
-            result = b === 0 ? "Error" : a / b;
-            break;
+                    <button type="button" onclick="addNumber('5')">5</button>
 
-        case "%":
-            result = a % b;
-            break;
-    }
+                    <button type="button" onclick="addNumber('6')">6</button>
 
-    if (typeof result === "number" && !Number.isFinite(result)) {
-        result = "Error";
-    }
+                    <button type="button" class="operator"
+                        onclick="chooseOperator('-')">−</button>
 
-    if (typeof result === "number") {
-        result = parseFloat(result.toPrecision(12));
-    }
 
-    currentValue = String(result);
-    previousValue = "";
-    operator = "";
-    shouldReset = true;
+                    <button type="button" onclick="addNumber('1')">1</button>
 
-    updateDisplay();
-}
+                    <button type="button" onclick="addNumber('2')">2</button>
 
-function clearDisplay() {
-    currentValue = "0";
-    previousValue = "";
-    operator = "";
-    shouldReset = false;
+                    <button type="button" onclick="addNumber('3')">3</button>
 
-    updateDisplay();
-}
+                    <button type="button" class="operator"
+                        onclick="chooseOperator('+')">+</button>
 
-function deleteNumber() {
 
-    if (currentValue === "Error" || shouldReset) {
-        currentValue = "0";
-        shouldReset = false;
-    }
-    else {
-        currentValue = currentValue.slice(0, -1);
+                    <button type="button" class="zero"
+                        onclick="addNumber('0')">0</button>
 
-        if (currentValue === "" || currentValue === "-") {
-            currentValue = "0";
-        }
-    }
+                    <button type="button"
+                        onclick="addNumber('.')">.</button>
 
-    updateDisplay();
-}
+                    <button type="button" class="equal"
+                        onclick="calculate()">=</button>
 
-</script>
+                </div>
+
+
+                <footer class="calculator-footer">
+                    BUILT WITH HTML • CSS • JAVASCRIPT
+                </footer>
+
+            </div>
+
+            <a href="index.html" class="back-link">
+                ← Back to Home
+            </a>
+
+        </section>
+
+    </main>
 
 </body>
 </html>
